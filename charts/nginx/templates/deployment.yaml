@@ -56,14 +56,13 @@ spec:
           resources:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with .Values.volumeMounts }}
           volumeMounts:
-            {{- toYaml . | nindent 12 }}
-          {{- end }}
-      {{- with .Values.volumes }}
+            - name: html
+              mouthPath: /usr/share/nginx/html
       volumes:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
+        - name: html
+        configMap:
+          name: {{ .Release.Name}}-index-html
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
